@@ -13,7 +13,7 @@ Cada enfoque cuenta con su propia carpeta y código correspondiente. Se recomien
 La explicación teórica de cada enfoque usado en este repositorio se encuentra en las siguientes guías de clase:
 
 * [Comunicación entre procesos mediante `spawn` y `send`/`receive`](https://caflorezvi.github.io/guias-programacion3/12.nodos-dist-1.html)
-* [Comunicación entre procesos mediante `:rpc` y `:global`](https://caflorezvi.github.io/guias-programacion3/12.nodos-dist-2.html)
+* [Comunicación entre procesos mediante `:rpc` y `:global`](https://caflorezvi.github.io/guias-programacion3/13.nodos-dist-2.html)
 * [OTP (GenServer y Agent)](https://caflorezvi.github.io/guias-programacion3/14.otp.html)
 
 ## Para ejecutar el código, se recomienda seguir los siguientes pasos:
