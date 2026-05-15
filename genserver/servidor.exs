@@ -33,6 +33,7 @@ defmodule Carrito do
 
   @impl true
   def handle_cast({:agregar_item, item_nuevo}, estado) do
+    IO.puts("Carrito: Item #{item_nuevo.id} agregado!")
     # Actualiza el mapa, cambia el estado del GenServer
     nuevo_estado =
       Map.update(
@@ -49,30 +50,14 @@ defmodule Carrito do
 
   @impl true
   def handle_cast({:quitar_item, id}, estado) do
+    IO.puts("Carrito: Item #{id} quitado!")
     # Actualiza el mapa, cambia el estado del GenServer
     nuevo_estado = Map.delete(estado, id)
     {:noreply, nuevo_estado}
   end
 
   @impl true
-  def handle_call(:total, from, estado) do
-    # Solo consulta, no modifica el estado del GenServer
-    total =
-      Enum.sum_by(
-        estado,
-        fn {_id, item} -> item.cantidad * item.precio_unitario end
-      )
-    {:reply, total, estado}
-  end
-
-  @impl true
-  def handle_call(:listar_todos, _from, estado) do
-    # Solo consulta, devuelve el estado del GenServer que es el mapa de items
-    {:reply, estado, estado}
-  end
-
-  @impl true
-  def handle_cast(:vaciar, estado) do
+  def handle_cast(:vaciar, _estado) do
     # Modifica el estado del GenSever, borra todo lo que tenía guardado
     {:noreply, %{}}
   end
@@ -88,6 +73,23 @@ defmodule Carrito do
   @impl true
   def handle_cast(:detener, _estado) do
     GenServer.stop()
+  end
+
+  @impl true
+  def handle_call(:total, _from, estado) do
+    # Solo consulta, no modifica el estado del GenServer
+    total =
+      Enum.sum_by(
+        estado,
+        fn {_id, item} -> item.cantidad * item.precio_unitario end
+      )
+    {:reply, total, estado}
+  end
+
+  @impl true
+  def handle_call(:listar_todos, _from, estado) do
+    # Solo consulta, devuelve el estado del GenServer que es el mapa de items
+    {:reply, estado, estado}
   end
 
   defp crear_texto(lista) do
